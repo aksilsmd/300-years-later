@@ -9,6 +9,7 @@ public API. Dates are ISO 8601.
 ## [Unreleased]
 
 ### Added
+- [Atelier C01 et workflow bilingue](docs/field-guide.md), six nouvelles répliques FR/EN et contrôle Playwright des liens de langue.
 - **Le roman fondateur** — [`docs/design/14_ROMAN_LIVRE_DES_TRACES.md`](docs/design/14_ROMAN_LIVRE_DES_TRACES.md) :
   un plan de livre complet écrit avec la méthode du roman long — prémisse, thème posé en question, structure
   en cinq parties et quarante chapitres avec synopsis, quatre points de vue tressés plus une voix-cadre, arcs

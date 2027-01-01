@@ -12,13 +12,32 @@ import { ERA_FRAMES } from "./media";
 export type Era = 0 | 1 | 2 | 3;
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>("fr");
+  const [lang, setLang] = useState<Lang>(() => new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fr");
   const [era, setEra] = useState<Era>(0);
   const t = CONTENT[lang];
 
   // L'époque pilote les variables CSS de toute la page (styles.css : html[data-era]).
   useEffect(() => { document.documentElement.dataset.era = String(era); }, [era]);
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    const en = lang === "en";
+    const title = en ? "Afterloom — a co-op game across centuries" : "Afterloom — jeu coopératif à travers les siècles";
+    const description = en
+      ? "Explore Afterloom, a co-op game in development for 1–4 players. Plant a seed and see what your friends inherit 300 years later."
+      : "Découvrez Afterloom, jeu coopératif en développement pour 1 à 4 joueurs. Plantez une graine et découvrez ce que vos amis en héritent 300 ans plus tard.";
+    const url = new URL(location.href);
+    if (en) url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    if (url.protocol.startsWith("http") && url.href !== location.href) history.replaceState(history.state, "", url);
+    const canonical = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]')?.getAttribute("href");
+    if (canonical) document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    const tags = { title, description, url: canonical, locale: en ? "en_GB" : "fr_FR", "locale:alternate": en ? "fr_FR" : "en_GB" };
+    for (const [key, value] of Object.entries(tags)) {
+      if (value) document.querySelector('meta[property="og:' + key + '"]')?.setAttribute("content", value);
+    }
+  }, [lang]);
 
   return (
     <>

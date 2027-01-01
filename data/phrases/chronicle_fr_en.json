@@ -309,6 +309,51 @@
       "en": [
         "The sky of {ERA} was not always like this. It became what the valley made of it."
       ]
+    },
+    {
+      "key": "CHR_TREE_02",
+      "trigger": [
+        "ancient_tree"
+      ],
+      "interest": 3,
+      "fr": [
+        "En {ERA}, {PLAYER} a planté une graine à {PLACE}. Le cadastre a depuis déplacé la frontière trois fois. L’arbre, jamais.",
+        "On avait gravé « Rendez-vous ici » sur le tronc de {PLACE}. Neuf cents ans plus tard, quelqu’un a ajouté « J’y suis »."
+      ],
+      "en": [
+        "In {ERA}, {PLAYER} planted a seed at {PLACE}. Surveyors have moved the border three times since. The tree stayed put.",
+        "Someone carved “Meet me here” into the trunk at {PLACE}. Nine hundred years later, someone added “I’m here.”"
+      ]
+    },
+    {
+      "key": "CHR_PATH_02",
+      "trigger": [
+        "paved_road"
+      ],
+      "interest": 3,
+      "fr": [
+        "Le raccourci de {PLAYER} à {PLACE} est devenu la route principale. On cherche encore le chemin normal.",
+        "À {PLACE}, la route fait un coude pour éviter une flaque disparue en {ERA}. La flaque a son rond-point."
+      ],
+      "en": [
+        "The shortcut {PLAYER} took at {PLACE} became the main road. We are still looking for the long way round.",
+        "At {PLACE}, the road bends around a puddle that dried up in {ERA}. The puddle has its own roundabout."
+      ]
+    },
+    {
+      "key": "CHR_STATUE_03",
+      "trigger": [
+        "eroded_statue"
+      ],
+      "interest": 3,
+      "fr": [
+        "Il ne reste de la statue de {PLACE} qu’une main tendue. Chaque hiver, quelqu’un lui tricote un gant.",
+        "À {PLACE}, la pluie a effacé le nom du héros. Au dos, on lit toujours « Socle posé par {PLAYER} »."
+      ],
+      "en": [
+        "All that survives of the statue at {PLACE} is an outstretched hand. Every winter someone knits it a glove.",
+        "At {PLACE}, rain washed away the hero’s name. The back still reads “Pedestal installed by {PLAYER}.”"
+      ]
     }
   ],
   "finals": {

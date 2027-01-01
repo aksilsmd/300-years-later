@@ -40,8 +40,8 @@ systems:
   narrative_novel:  { status: specified, evidence: docs/design/14_ROMAN_LIVRE_DES_TRACES.md }
   design_system:    { status: specified, evidence: design-system/tokens.css }
   requirements:     { status: specified, evidence: docs/specs/10_SPEC_FONCTIONNELLE.md }
-  landing_page:     { status: implemented, evidence: tests/web/test_landing.py }
-  kit_tooling:      { status: implemented, evidence: .github/workflows/ci.yml }
+  landing_page:     { status: implemented, evidence: marketing/landing-react/src/App.tsx }
+  kit_tooling:      { status: implemented, evidence: tools/repo_audit.py }
 ```
 
 ## Human context / Contexte humain

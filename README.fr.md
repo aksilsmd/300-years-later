@@ -4,10 +4,12 @@
 
 <h1>Afterloom</h1>
 
-**Donnez ce dépôt à votre IA de code. Elle fait tourner un studio de jeu vidéo.**
+**Jeu coopératif à travers les siècles · Kit de développement open source pour Unreal Engine 5**
 
-Installation, code Unreal Engine, tests, corpus juridique, rendus dans le moteur, landing page cinématique —
-en autonomie, de A à Z, avec un arrêt uniquement là où un humain doit légalement agir.
+Une graine plantée à l’Aube peut donner de l’ombre au marché de votre partenaire 300 ans plus tard.
+Explorez les règles, les récits et les outils du projet en préproduction.
+
+[Planche des quatre époques](docs/field-guide.md) · [Jouer sur papier](docs/field-guide.md#atelier) · [Suivre le développement](STUDIO_STATE.md)
 
 [![CI](https://github.com/aksilsmd/300-years-later/actions/workflows/ci.yml/badge.svg)](https://github.com/aksilsmd/300-years-later/actions/workflows/ci.yml)
 [![Sécurité](https://github.com/aksilsmd/300-years-later/actions/workflows/security.yml/badge.svg)](https://github.com/aksilsmd/300-years-later/actions/workflows/security.yml)
@@ -21,16 +23,16 @@ en autonomie, de A à Z, avec un arrêt uniquement là où un humain doit légal
 
 ---
 
-## 🌱 Le jeu qu'elle construit
+## 🌱 Le jeu en préparation
 
 > Jusqu'à quatre amis, chacun coincé dans **un siècle différent de la même vallée**.
 > Vous plantez une graine en l'an 0. Trois cents ans plus tard, votre ami trouve un chêne — juste au-dessus de sa tête.
 > Tout ce que vous laissez derrière vous vieillit, en temps réel, dans la partie d'un autre.
 
 Un jeu coopératif 3D réaliste sous **Unreal Engine 5.8** : monde déterministe en event sourcing, hôte autoritaire,
-quatre époques, 25 recettes de vieillissement, et un musée qui explique vos bêtises 900 ans plus tard.
+quatre époques, 35 recettes de vieillissement, et un musée qui explique vos bêtises 900 ans plus tard.
 
-**Le jeu n'existe pas encore.** Ce dépôt contient tout ce qu'il faut pour le construire — et l'IA qui le construit.
+**Aucune version Unreal jouable à ce stade.** La page web et les outils peuvent être testés localement.
 
 ## ⚡ Démarrer
 
@@ -104,7 +106,7 @@ les autres lisent [`AGENTS.md`](AGENTS.md).
 
 | | |
 |---|---|
-| 🎮 **Une conception de jeu terminée** | étude de marché, bible narrative, scripts FR/EN, 12 contrats, 25 recettes de vieillissement, paramètres chiffrés, monde, audio, UX, [architecture technique](docs/design/40_TECHNICAL_DESIGN.md) |
+| 🎮 **Documents de conception** | étude de marché, bible narrative, scripts FR/EN, 16 contrats, 35 recettes de vieillissement, paramètres chiffrés, monde, audio, UX, [architecture technique](docs/design/40_TECHNICAL_DESIGN.md) |
 | ⚖️ **Un corpus juridique de grand éditeur** | 22 brouillons : CGU, confidentialité, AIPD, DSA, mineurs, monnaies virtuelles, accessibilité, créateurs, contrats freelances, transparence IA, fiscalité |
 | 🌐 **Une landing page cinématique** | React · Vite · TypeScript · Framer Motion — héros vidéo, séquence des quatre époques au défilement ([cahier](docs/design/34_LANDING_CINEMATIQUE.md)), zéro traceur, plus une version de référence sans dépendance |
 | 🎥 **Une chaîne vidéo** | plans décrits dans [`data/shotlist.json`](data/shotlist.json), rendus dans Unreal, montés avec Remotion |

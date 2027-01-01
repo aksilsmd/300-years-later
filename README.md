@@ -4,10 +4,12 @@
 
 <h1>Afterloom</h1>
 
-**Hand this repository to your coding agent. It runs a game studio.**
+**Co-op game across centuries · Open-source Unreal Engine 5 development kit**
 
-Setup, Unreal Engine code, tests, legal pack, in-engine renders, cinematic landing page —
-autonomously, from A to Z, stopping only where a human legally has to act.
+Plant a seed at dawn. Three hundred years later, your friend could sell fruit in its shade.
+Explore the rules, stories and production tools behind Afterloom, currently in pre-production.
+
+[Four-era storyboard](docs/field-guide.md) · [Paper playtest](docs/field-guide.md#atelier) · [Development status](STUDIO_STATE.md)
 
 [![CI](https://github.com/aksilsmd/300-years-later/actions/workflows/ci.yml/badge.svg)](https://github.com/aksilsmd/300-years-later/actions/workflows/ci.yml)
 [![Security](https://github.com/aksilsmd/300-years-later/actions/workflows/security.yml/badge.svg)](https://github.com/aksilsmd/300-years-later/actions/workflows/security.yml)
@@ -21,15 +23,15 @@ autonomously, from A to Z, stopping only where a human legally has to act.
 
 ---
 
-## 🌱 The game it builds
+## 🌱 The game in development
 
 > Up to four friends, each stuck in a **different century of the same valley**.
 > You plant a seed in year 0. Three hundred years later your friend finds an oak — right above their head.
 > Everything you leave behind ages, in real time, in someone else's game.
 
-A realistic 3D co-op game in **Unreal Engine 5.8**: deterministic event-sourced world, authoritative host, four eras, 25 ageing recipes, a museum that explains your nonsense 900 years later.
+A realistic 3D co-op game in **Unreal Engine 5.8**: deterministic event-sourced world, authoritative host, four eras, 35 ageing recipes, a museum that explains your nonsense 900 years later.
 
-**The game does not exist yet.** This repository is everything needed to build it — and the AI that builds it.
+**No playable Unreal build yet.** The website and repository tools can be tested locally.
 
 ## ⚡ Quick start
 
@@ -101,7 +103,7 @@ Markdown procedures any agent can follow. Claude Code loads them natively; every
 
 | | |
 |---|---|
-| 🎮 **A finished game design** | market study, story bible, FR/EN scripts, 12 contracts, 25 ageing recipes, numeric parameters, world, audio, UX, [technical design](docs/design/40_TECHNICAL_DESIGN.md) |
+| 🎮 **Game design documents** | market study, story bible, FR/EN scripts, 16 contracts, 35 ageing recipes, numeric parameters, world, audio, UX, [technical design](docs/design/40_TECHNICAL_DESIGN.md) |
 | ⚖️ **A publisher-grade legal pack** | 22 drafts: terms, privacy, DPIA, DSA, minors, virtual currencies, accessibility, creators, freelance contracts, AI transparency, tax |
 | 🌐 **A cinematic landing page** | React · Vite · TypeScript · Framer Motion — video hero, scroll-driven four-era sequence ([spec](docs/design/34_LANDING_CINEMATIQUE.md)), zero trackers, plus a dependency-free reference build |
 | 🎥 **A video pipeline** | shots specified in [`data/shotlist.json`](data/shotlist.json), rendered in Unreal, edited with Remotion |

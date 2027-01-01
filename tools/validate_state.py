@@ -50,11 +50,18 @@ def evidence_error(status: str, evidence: str | None, root: Path) -> str | None:
         return None
     if not evidence:
         return f"status '{status}' requires an evidence path"
-    path = root / evidence
+    relative = Path(evidence)
+    if relative.is_absolute() or ".." in relative.parts or "\\" in evidence:
+        return "evidence must be a relative repository path without traversal"
+    path = root / relative
+    if any(item.is_symlink() for item in [path, *path.parents] if item != root and root in item.parents):
+        return "evidence must not use symbolic links"
     if not path.exists():
         return f"evidence '{evidence}' does not exist in the repository"
     if status in {"specified", "implemented"}:
         return None
+    if path.stem.lower() == "readme" or (path.is_file() and not path.stat().st_size):
+        return "evidence requires a non-empty report, not a README"
     if status == "built":
         if not path.is_file() or not evidence.startswith(("docs/runs/", "docs/qa/")):
             return "status 'built' requires a build report under docs/runs/ or docs/qa/"
