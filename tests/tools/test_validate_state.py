@@ -23,6 +23,23 @@ class EvidencePolicyTests(unittest.TestCase):
         path.write_text("# execution evidence\n", encoding="utf-8")
         return relative
 
+    def test_invalid_reports(self):
+        real = self.touch("docs/qa/actual.md")
+        (self.root / "docs/qa/empty.md").touch()
+        for path in (str(self.root / real), self.touch("docs/qa/README.md"),
+                     "docs/qa/empty.md", "docs/qa/../../" + self.touch("other.md")):
+            with self.subTest(path=path):
+                self.assertIsNotNone(evidence_error("tested", path, self.root))
+
+    def test_symlink_cannot_substitute_for_report(self):
+        target = self.root / self.touch("docs/qa/source.md")
+        link = target.with_name("alias.md")
+        try:
+            link.symlink_to(target)
+        except OSError:
+            self.skipTest("symlinks unavailable")
+        self.assertIsNotNone(evidence_error("tested", "docs/qa/alias.md", self.root))
+
     def test_test_source_cannot_prove_tested(self):
         self.assertIn("execution report", evidence_error("tested", self.touch("tests/web/test_landing.py"), self.root))
 

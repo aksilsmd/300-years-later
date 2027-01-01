@@ -54,6 +54,8 @@ def main() -> int:
     allowed = set(phrases["slots_allowed"])
     keys = set()
     for t in phrases["templates"]:
+        if t["key"] in keys:
+            errors.append(f"{t['key']}: clé de chronique en double")
         keys.add(t["key"])
         if len(t["fr"]) != len(t["en"]):
             errors.append(f"{t['key']}: nombre de variantes FR/EN différent")

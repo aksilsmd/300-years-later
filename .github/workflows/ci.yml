@@ -72,6 +72,11 @@ jobs:
         with: { node-version: 22 }
       - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm run build
+      - name: Verify language links and mobile layout
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 ../../tools/preview_landing.py --out ../../build/preview
       - name: Audit shipped dependencies
         run: npm audit --omit=dev --audit-level=high
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

@@ -13,6 +13,7 @@ FR: Vérifie les invariants qui rendent ce kit fiable et reproductible : les ski
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -34,10 +35,15 @@ SKILLS = ["game-studio", "studio-setup", "game-build", "game-assets", "game-qa",
           "legal-compliance", "marketing-launch", "privacy-guard"]
 
 
-def walk(suffix: str):
-    for p in ROOT.rglob(f"*{suffix}"):
-        if not any(part in SKIP_DIRS for part in p.parts):
-            yield p
+def walk(suffix: str | tuple[str, ...]):
+    def fail(error):
+        raise error
+
+    for folder, dirs, files in os.walk(ROOT, onerror=fail):
+        dirs[:] = [name for name in dirs if name not in SKIP_DIRS]
+        for name in files:
+            if name.endswith(suffix):
+                yield Path(folder) / name
 
 
 def check_required(errors: list[str]) -> None:
@@ -141,9 +147,8 @@ def check_about(errors: list[str]) -> None:
 
 
 def check_no_licensed_content(errors: list[str]) -> None:
-    for pattern in ("*.uasset", "*.umap", "*.pak"):
-        for p in walk(pattern.lstrip("*")):
-            errors.append(f"licensed Unreal content must not be here: {p.relative_to(ROOT)}")
+    for p in walk((".uasset", ".umap", ".pak")):
+        errors.append(f"licensed Unreal content must not be here: {p.relative_to(ROOT)}")
     if (ROOT / "game" / "Content").exists():
         errors.append("game/Content/ must live in the private repository")
 
