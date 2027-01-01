@@ -85,3 +85,13 @@ Le script vérifie les liens de langue et génère deux captures locales dans `b
 | afterloom-en.png | 390 × 844 | Accès direct en anglais / English deep link |
 
 Ces captures montrent le site web. Toute publication de média exige une [validation humaine](../media/APPROVALS.md). / These are website previews. Media publication requires [human approval](../media/APPROVALS.md).
+
+### Aperçus du site / Website previews
+
+Captures Chromium de la page web approuvées pour ce dépôt par le propriétaire dans sa demande. / Website screenshots requested for repository documentation.
+
+[![Site web sur ordinateur, français](assets/site/afterloom-fr.png)](assets/site/afterloom-fr.png)
+
+<img src="assets/site/afterloom-en.png" alt="English mobile website" width="300">
+
+[Ouvrir la galerie des quatre époques](livre/interface.md) · [Lire La pierre qui buvait](livre/README.md)

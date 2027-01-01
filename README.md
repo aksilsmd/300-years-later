@@ -11,6 +11,12 @@ Explore the rules, stories and production tools behind Afterloom, currently in p
 
 [Four-era storyboard](docs/field-guide.md) · [Paper playtest](docs/field-guide.md#atelier) · [Development status](STUDIO_STATE.md)
 
+[Illustrated story and character sheets (FR)](docs/livre/README.md) · [Interactive HUD and screenshots (FR)](docs/livre/interface.md)
+
+[![Afterloom · Concept HUD · An 300](docs/livre/captures/300.jpg)](docs/livre/interface.md)
+
+*HTML mockup over AI-generated concept art. Pre-production design preview, outside the engine.*
+
 [![CI](https://github.com/aksilsmd/300-years-later/actions/workflows/ci.yml/badge.svg)](https://github.com/aksilsmd/300-years-later/actions/workflows/ci.yml)
 [![Security](https://github.com/aksilsmd/300-years-later/actions/workflows/security.yml/badge.svg)](https://github.com/aksilsmd/300-years-later/actions/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)

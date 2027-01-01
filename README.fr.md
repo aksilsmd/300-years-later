@@ -11,6 +11,12 @@ Explorez les règles, les récits et les outils du projet en préproduction.
 
 [Planche des quatre époques](docs/field-guide.md) · [Jouer sur papier](docs/field-guide.md#atelier) · [Suivre le développement](STUDIO_STATE.md)
 
+[Nouvelle illustrée et personnages](docs/livre/README.md) · [Maquette interactive et captures](docs/livre/interface.md)
+
+[![Afterloom · Concept HUD · An 300](docs/livre/captures/300.jpg)](docs/livre/interface.md)
+
+*Maquette HTML sur illustration générée par IA. Aperçu de conception hors moteur.*
+
 [![CI](https://github.com/aksilsmd/300-years-later/actions/workflows/ci.yml/badge.svg)](https://github.com/aksilsmd/300-years-later/actions/workflows/ci.yml)
 [![Sécurité](https://github.com/aksilsmd/300-years-later/actions/workflows/security.yml/badge.svg)](https://github.com/aksilsmd/300-years-later/actions/workflows/security.yml)
 [![Licence : MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
