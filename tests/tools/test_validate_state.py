@@ -1,8 +1,12 @@
 """Unit tests for status-aware STUDIO_STATE evidence validation."""
+import sys
 import tempfile
 import unittest
 from pathlib import Path
-from validate_state import evidence_error
+
+TOOLS_DIR = Path(__file__).resolve().parents[2] / "tools"
+sys.path.insert(0, str(TOOLS_DIR))
+from validate_state import evidence_error  # noqa: E402
 
 
 class EvidencePolicyTests(unittest.TestCase):
