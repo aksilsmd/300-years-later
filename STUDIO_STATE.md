@@ -1,12 +1,8 @@
 # Studio state / État du studio
 
-> **EN —** The single source of truth for *where the project actually stands*. The block below is machine-readable
-> and enforced by `python3 tools/validate_state.py` (run in CI): **a system cannot be declared `implemented` or
-> beyond without an `evidence` file that exists in the repository.** An agent may not claim progress it cannot prove.
+> **EN —** The single source of truth for where the project actually stands. Status claims must be supported by evidence appropriate to that status. A test file is not proof that a test ran.
 >
-> **FR —** Source de vérité unique de l'**état réel** du projet. Le bloc ci-dessous est lisible par une machine et
-> vérifié par `python3 tools/validate_state.py` (lancé en CI) : **aucun système ne peut être déclaré `implemented`
-> ou au-delà sans un fichier `evidence` présent dans le dépôt.** Une IA ne peut pas revendiquer ce qu'elle ne prouve pas.
+> **FR —** Source de vérité unique de l'état réel du projet. Chaque statut doit être étayé par une preuve adaptée. Un fichier de test ne prouve pas que le test a été exécuté.
 
 ## Status vocabulary / Vocabulaire des statuts
 `planned` → `specified` → `implemented` → `built` → `tested` → `validated` → `released`
@@ -14,20 +10,20 @@
 | Status | Means / Signifie | Evidence required / Preuve exigée |
 |---|---|---|
 | `planned` | decided, not described yet | — |
-| `specified` | a design document defines it | the document path |
-| `implemented` | code exists | — (the diff is the proof) |
-| `built` | it compiles / the project builds | build log or CI run file |
-| `tested` | its tests ran and passed | test report file |
-| `validated` | it passed its gate (QA report, human playtest where required) | `docs/qa/<gate>.md` |
-| `released` | it is in a published build | release notes |
+| `specified` | a design document defines it | the document or data path |
+| `implemented` | code exists | the source/project path |
+| `built` | it compiles / the project builds | a build report under `docs/runs/` or `docs/qa/` |
+| `tested` | its tests ran and passed | an execution report under `docs/runs/` or `docs/qa/` |
+| `validated` | it passed its gate | a Markdown report under `docs/qa/` |
+| `released` | it is in a published build | release notes under `docs/releases/` |
 
 ```yaml state
 project:
-  phase: A                 # A diagnosis · B setup · C customisation · D..L = P0..P8 · M media · N landing · O launch
+  phase: A
   gates_passed: [G0]
   playable: false
-  build_status: not_started   # not_started | failing | passing
-  updated: 2026-10-07
+  build_status: not_started
+  updated: 2027-01-01
 
 systems:
   temporal_core:    { status: specified, evidence: docs/design/40_TECHNICAL_DESIGN.md }
@@ -44,18 +40,15 @@ systems:
   narrative_novel:  { status: specified, evidence: docs/design/14_ROMAN_LIVRE_DES_TRACES.md }
   design_system:    { status: specified, evidence: design-system/tokens.css }
   requirements:     { status: specified, evidence: docs/specs/10_SPEC_FONCTIONNELLE.md }
-  landing_page:     { status: tested,    evidence: tests/web/test_landing.py }
-  kit_tooling:      { status: tested,    evidence: .github/workflows/ci.yml }
+  landing_page:     { status: implemented, evidence: tests/web/test_landing.py }
+  kit_tooling:      { status: implemented, evidence: .github/workflows/ci.yml }
 ```
 
 ## Human context / Contexte humain
-- Public title / Titre public : Afterloom (working title — to confirm) · codename CENTURY TEMPS
-- Engine / Moteur : Unreal Engine 5.8 (ADR 0012)
-- Autonomy / Autonomie : see `studio.config.yaml` · decisions: `DECISIONS.md` · open questions: `QUESTIONS.md`
-- Last session / Dernière session : 2026-10-07 — founding novel (`14`), design system and brand assets (`35`, `design-system/`), specification pack (`docs/specs/`), master prompt (`PROMPT.md`), public title proposed (ADR 0021)
-- Waiting on the human / En attente de l'humain : public title; team scenario and budget
-  (`docs/guides/en/03_TIME_AND_COST.md`); Epic and Steamworks accounts; private repository for `game/Content/`;
-  GitHub description, topics and release (`bash tools/setup_repo.sh`)
-- Open risks / Risques ouverts : R14 visibility, R19 realism budget, R06/R07 scope and time
-  (`docs/design/52_RISK_REGISTER.md`)
-- Measured time and AI usage / Temps et consommation IA mesurés : — (record from P0, see guide 03)
+- Public title / Titre public : Afterloom (titre public de travail ; recherche d'antériorité à faire avant annonce).
+- Engine / Moteur : Unreal Engine 5.8 (ADR 0012).
+- Autonomy / Autonomie : see `studio.config.yaml` · decisions: `DECISIONS.md` · open questions: `QUESTIONS.md`.
+- Last session / Dernière session : 2027-01-01 — audit technique indépendant et renforcement des preuves d'état.
+- Waiting on the human / En attente de l'humain : validation de la recherche d'antériorité du titre ; compte Epic et installation d'Unreal via le launcher ; dépôt privé pour `game/Content/` ; compte Steamworks avant la phase de lancement.
+- Open risks / Risques ouverts : R14 visibility, R19 realism budget, R06/R07 scope and time (`docs/design/52_RISK_REGISTER.md`).
+- Measured time and AI usage / Temps et consommation IA mesurés : not yet measured; start recording at P0 (see guide 03).
