@@ -2,9 +2,9 @@
 Les agents notent ici toute proposition hors périmètre ou toute modification souhaitée d'un document de design. L'humain tranche. Revue complète : [`reviews/2026-10-07-revue-joueur.md`](reviews/2026-10-07-revue-joueur.md).
 
 | Date | Proposé par | Proposition | Document concerné | Décision |
+|---|---|---|---|---|
 | 2027-01-01 | audit indépendant | **A1** Renforcer la preuve d'état : `tested` doit référencer un rapport d'exécution, pas un fichier de test ou une définition de workflow ; ajouter des tests unitaires au validateur | tools/validate_state.py, tests/tools/, .github/workflows/ci.yml | implémenté sur branche d'audit ; CI à exécuter avant fusion |
 | 2027-01-01 | audit indépendant | **A2** Reprendre les anomalies techniques historiques du backlog une par une avec vérification sur le dépôt courant et preuves de contre-test ; ne pas les considérer résolues sur la seule base d'une ancienne note | docs/backlog.md, docs/specs/, tools/ | à instruire par lots priorisés |
-|---|---|---|---|---|
 | 2026-10-07 | conception | Compléter les 5 recettes manquantes (30 visées) dont 10 croisées | data/recipes | à faire en P4 |
 | 2026-10-07 | revue joueur | **M1** Schéma de recette mono-entrée : les recettes croisées promises au GDD §3.3 sont inexprimables. Ajouter `input.with` + `outputs[].replaces` | data/schemas/recipe.schema.json, 20 §4 | partiel 2026-10-07 : schéma v2 livré, 4 recettes croisées sur 35 (6 autres sont événementielles, pas croisées). Viser 10 croisées en P4 |
 | 2026-10-07 | revue joueur | **M2** Une seule vallée au lancement : variété spatiale par graine, ou une 2e vallée en EA | 21_WORLD_LEVEL_DESIGN | atténué 2026-10-07 (9 civilisations d'arrivée, `13` §1) |
